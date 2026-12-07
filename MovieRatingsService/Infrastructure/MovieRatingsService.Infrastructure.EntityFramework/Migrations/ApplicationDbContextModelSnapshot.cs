@@ -39,6 +39,9 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Username")
+                        .IsUnique();
+
                     b.ToTable("Admin");
                 });
 
@@ -118,7 +121,8 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Migrations
                     b.HasIndex("MovieId");
 
                     b.HasIndex("UserId", "MovieId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("\"DeletedAt\" IS NULL");
 
                     b.ToTable("Rating");
                 });
@@ -164,7 +168,8 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Migrations
                     b.HasIndex("MovieId");
 
                     b.HasIndex("UserId", "MovieId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("\"Status\" = 'Active'");
 
                     b.ToTable("Review");
                 });
@@ -181,6 +186,9 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Migrations
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

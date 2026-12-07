@@ -60,7 +60,9 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Configurations
                 .IsRequired(false);
 
             // Один пользователь может иметь только одну активную оценку на фильм
-            builder.HasIndex("UserId", "MovieId").IsUnique();
+            builder.HasIndex("UserId", "MovieId")
+                .IsUnique()
+                .HasFilter("\"DeletedAt\" IS NULL");
         }
     }
 }

@@ -22,6 +22,7 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Configurations
                     username => username.Value,
                     str => new Username(str))
                 .HasMaxLength(UsernameValidator.MaxLength);
+            builder.HasIndex(x => x.Username).IsUnique();
 
             // Permissions
             builder.Property(x => x.Permissions)

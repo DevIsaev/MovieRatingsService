@@ -11,8 +11,8 @@ namespace MovieRatingsService.WebHost.Filters
             var status = ctx.Exception switch
             {
                 EntityNotFoundException => StatusCodes.Status404NotFound,
-                UnauthorizedOperationException => StatusCodes.Status403Forbidden,
-                //ConflictException or DomainOperationException => StatusCodes.Status409Conflict,
+                UnauthorizedOperationException or MovieNotOwnedByAdminException => StatusCodes.Status403Forbidden,
+                DomainOperationException => StatusCodes.Status409Conflict,
                 DomainException or ArgumentException => StatusCodes.Status400BadRequest,
                 _ => StatusCodes.Status500InternalServerError
             };

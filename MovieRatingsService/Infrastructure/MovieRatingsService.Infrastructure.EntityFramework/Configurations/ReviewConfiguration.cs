@@ -68,7 +68,9 @@ namespace MovieRatingsService.Infrastructure.EntityFramework.Configurations
                 .IsRequired(false);
 
             // Один пользователь может оставить только одну активную рецензию на фильм
-            builder.HasIndex("UserId", "MovieId").IsUnique();
+            builder.HasIndex("UserId", "MovieId")
+                .IsUnique()
+                .HasFilter("\"Status\" = 'Active'");
         }
     }
 }
