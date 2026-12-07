@@ -49,6 +49,18 @@ namespace MovieRatingsService.WebHost
             builder.Services.AddScoped<IUserRepository, EfUserRepository>();
             builder.Services.AddScoped<IUsersApplicationService, UsersApplicationService>();
 
+            builder.Services.AddScoped<IAdminRepository, EfAdminRepository>();
+            builder.Services.AddScoped<IMovieRepository, EfMovieRepository>();
+            builder.Services.AddScoped<IRatingRepository, EfRatingRepository>();
+            builder.Services.AddScoped<IReviewRepository, EfReviewRepository>();
+
+            builder.Services.AddScoped<IAdminsApplicationService, AdminsApplicationService>();
+            builder.Services.AddScoped<IMoviesApplicationService, MoviesApplicationService>();
+            builder.Services.AddScoped<IRatingsApplicationService, RatingsApplicationService>();
+            builder.Services.AddScoped<IReviewsApplicationService, ReviewsApplicationService>();
+            builder.Services.AddScoped<IModerationApplicationService, ModerationApplicationService>();
+
+
             builder.Services.AddValidatorsFromAssemblyContaining<Program>();
             builder.Services.AddFluentValidationAutoValidation();
 
